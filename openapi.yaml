@@ -1,0 +1,138 @@
+openapi: 3.0.3
+info:
+  title: kita-affiliate
+  version: 1.0.0
+  description: Affiliate/partner-program lifecycle. Envelope on every response:
+    success true -> { "success": true, ... }, failure -> { "success": false, "error": "..." }.
+servers:
+  - url: https://api.example.com
+paths:
+  /affiliate/apply:
+    post:
+      summary: Submit an affiliate application (public)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, agreed_to_terms]
+              properties:
+                name: { type: string }
+                email: { type: string, format: email }
+                company_name: { type: string }
+                website_url: { type: string }
+                promotion_channels: { type: string }
+                platform: { type: string }
+                audience_size: { type: string }
+                promotion_plan: { type: string }
+                experience: { type: string }
+                payout_method: { type: string, default: manual }
+                payout_email: { type: string, format: email }
+                preferred_code: { type: string }
+                user_id: { type: string, format: uuid }
+                agreed_to_terms: { type: boolean }
+  /affiliate/track-click:
+    post:
+      summary: Record an affiliate click (public)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code: { type: string }
+                referrer: { type: string }
+  /affiliate/validate-code/{code}:
+    get:
+      summary: Is this code live? (public)
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string } }
+  /affiliate/dashboard:
+    get:
+      summary: Affiliate's own stats (session auth)
+  /affiliate/commissions:
+    get:
+      summary: Affiliate's commission list (session auth)
+  /affiliate/commission/approve:
+    post:
+      summary: Approve a pending commission (admin key)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [commission_id]
+              properties:
+                commission_id: { type: string, format: uuid }
+                approved_by: { type: string }
+  /affiliate/commission/mark-paid:
+    post:
+      summary: Record a payout (admin key)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [commission_id]
+              properties:
+                commission_id: { type: string, format: uuid }
+                payout_details: { type: object }
+  /affiliate/admin/pending:
+    get:
+      summary: Application queue (admin key)
+  /affiliate/admin/approved:
+    get:
+      summary: Active affiliates (admin key)
+  /affiliate/admin/approve:
+    post:
+      summary: Approve an application (admin key)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [affiliate_id]
+              properties:
+                affiliate_id: { type: string, format: uuid }
+                approved_by: { type: string }
+  /affiliate/admin/deny:
+    post:
+      summary: Deny an application (admin key)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [affiliate_id]
+              properties:
+                affiliate_id: { type: string, format: uuid }
+                approved_by: { type: string }
+  /affiliate/admin/status:
+    post:
+      summary: Suspend / terminate / reactivate an affiliate (admin key)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [affiliate_id, status]
+              properties:
+                affiliate_id: { type: string, format: uuid }
+                status: { type: string, enum: [active, suspended, terminated] }
+                actor: { type: string }
+components:
+  securitySchemes:
+    adminKey:
+      type: apiKey
+      in: header
+      name: X-Admin-Key
+security:
+  - adminKey: []

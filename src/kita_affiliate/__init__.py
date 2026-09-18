@@ -1,0 +1,42 @@
+"""kita-affiliate: headless affiliate/partner-program lifecycle."""
+from .config import AffiliateConfig
+from .service import (
+    apply_affiliate,
+    approve_affiliate,
+    deny_affiliate,
+    set_affiliate_status,
+    get_pending_affiliates,
+    get_approved_affiliates,
+    validate_affiliate_code,
+    track_click,
+    attribute_customer,
+    record_commission,
+    get_pending_commissions,
+    approve_commission,
+    mark_commission_paid,
+    get_affiliate_dashboard,
+    generate_affiliate_code,
+    click_fingerprint,
+    compute_commission,
+)
+
+__all__ = [
+    "AffiliateConfig",
+    "apply_affiliate",
+    "approve_affiliate",
+    "deny_affiliate",
+    "set_affiliate_status",
+    "get_pending_affiliates",
+    "get_approved_affiliates",
+    "validate_affiliate_code",
+    "track_click",
+    "attribute_customer",
+    "record_commission",
+    "get_pending_commissions",
+    "approve_commission",
+    "mark_commission_paid",
+    "get_affiliate_dashboard",
+    "generate_affiliate_code",
+    "click_fingerprint",
+    "compute_commission",
+]
