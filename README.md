@@ -4,7 +4,7 @@ A headless, framework-grade **affiliate / partner-program lifecycle** for micro-
 application → admin approval → cookie-free click tracking → lifetime customer
 attribution → commission states (pending → approved → paid).
 
-Part of [KITA](https://github.com/cunicopia-dev) — Keith's Information Technology
+Part of [KITA](https://github.com/cunicopia-dev/kita) — Keith's Information Technology
 Architecture, a micro-SaaS framework of small, composable, production-proven parts.
 Each kita repo does one job and does it without dragging in a product.
 
