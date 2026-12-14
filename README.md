@@ -127,4 +127,7 @@ See `examples/fastapi_app.py` for wiring.
 
 ## License
 
-MIT — see `LICENSE`.
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+If you build on kita-affiliate, keep the NOTICE with your copy.
+
+kita-affiliate is part of [kita](https://github.com/cunicopia-dev/kita), a kit of small parts for building micro-SaaS.
